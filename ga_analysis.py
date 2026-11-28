@@ -138,7 +138,7 @@ def main() -> None:
         "seed": 7,
     }
 
-    population, final_scores, history = run_genetic_algorithm(**config)
+    population, final_scores, history, average_history = run_genetic_algorithm(**config)
     best_index = int(np.argmax(final_scores))
     best_chromosome = list(population[best_index])
 
