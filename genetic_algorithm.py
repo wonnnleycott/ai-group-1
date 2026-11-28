@@ -121,6 +121,7 @@ def run_genetic_algorithm(
     population = create_gait_population(population_size, rng)
     best_scores: List[float] = []
     generation_best: List[float] = []
+    generation_average: List[float] = []
 
     for _ in range(generations):
         fitness_values = evaluate_population(population)
@@ -128,6 +129,7 @@ def run_genetic_algorithm(
         current_best = fitness_values[best_index]
         best_scores.append(current_best)
         generation_best.append(current_best)
+        generation_average.append(float(np.mean(fitness_values)))
 
         population = evolve_population(
             population=population,
@@ -140,7 +142,7 @@ def run_genetic_algorithm(
         )
 
     final_fits = evaluate_population(population)
-    return population, final_fits, generation_best
+    return population, final_fits, generation_best, generation_average
 
 
 if __name__ == "__main__":
