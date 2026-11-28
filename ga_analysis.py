@@ -51,11 +51,13 @@ def save_history(history: list[float]) -> None:
 
 
 def plot_history(history: list[float]) -> None:
-    plt.figure(figsize=(8, 5))
-    plt.plot(range(1, len(history) + 1), history, marker="o", linewidth=2)
+    plt.figure(figsize=(9, 5))
+    plt.plot(range(1, len(history) + 1), history, marker="o", linewidth=2, label ="Best Fitness")
+    plt.plot(range(1, len(average_history) + 1), average_history, label="Average Fitness", marker = "s")
     plt.title("GA Fitness Over Generations")
     plt.xlabel("Generation")
     plt.ylabel("Best Fitness")
+    plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.savefig(PLOT_PATH, dpi=200)
@@ -148,7 +150,7 @@ def main() -> None:
     save_best_chromosome(best_chromosome)
     save_best_gait(best_chromosome)
     save_history(history)
-    plot_history(history)
+    plot_history(history, average_history)
     animate_best_walk(best_chromosome)
 
     summary = make_summary(start_score, final_score, history)
