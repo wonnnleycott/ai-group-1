@@ -4,7 +4,6 @@ Plots the training and test loss of the neural network
 using the data saved in training_history.csv.
 """
 from pathlib import Path
-
 import matplotlib
 matplotlib.use("Agg")
 
@@ -18,13 +17,11 @@ OUTPUT_PATH = HERE / "nn_loss_over_epochs.png"
 
 def plot_loss():
     """Load training history and plot training and test loss."""
-
     if not HISTORY_PATH.exists():
         raise FileNotFoundError(
             f"Training history not found: {HISTORY_PATH}\n"
             "Run train_and_plot.py first to generate it."
         )
-
     # Load the CSV file
     history = pd.read_csv(HISTORY_PATH)
     required_columns = {"epoch", "loss", "val_loss"}
