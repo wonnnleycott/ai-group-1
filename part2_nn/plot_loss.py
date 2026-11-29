@@ -11,14 +11,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-
 # Get the directory containing this script
 HERE = Path(__file__).resolve().parent
 
 # Input and output files
 HISTORY_PATH = HERE / "training_history.csv"
 OUTPUT_PATH = HERE / "nn_loss_over_epochs.png"
-
 
 def plot_loss():
     """Load training history and plot training and test loss."""
@@ -31,7 +29,6 @@ def plot_loss():
 
     # Load the CSV file
     history = pd.read_csv(HISTORY_PATH)
-
     # Check that the required columns exist
     required_columns = {"epoch", "loss", "val_loss"}
 
@@ -46,7 +43,6 @@ def plot_loss():
 
     # Create the graph
     plt.figure(figsize=(10, 6))
-
     plt.plot(
         epochs,
         training_loss,
