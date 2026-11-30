@@ -1,7 +1,7 @@
 import numpy as np
 
 # (lowest, highest) for each joint type
-coxa_limits  = (-1.5708, 1.5708)   
+coxa_limits = (-1.5708, 1.5708)   
 femur_limits = (-1.5708, 1.5708)   
 tibia_limits = (-2.0, 1.0)        
 
