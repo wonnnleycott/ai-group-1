@@ -151,7 +151,7 @@ if __name__ == "__main__":
     best = max(scores)
     print("Best initial score:", best)
 
-    evolved_population, final_scores, history = run_genetic_algorithm(
+    evolved_population, final_scores, history, average_history = run_genetic_algorithm(
         population_size=10,
         generations=10,
         elite_count=2,

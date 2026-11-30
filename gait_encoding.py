@@ -15,8 +15,15 @@ gene_upper = np.concatenate([upper,
                              np.full(24, max_amplitude),
                              np.full(8, 2 * np.pi)])
 
-start_offset_low = np.array([-0.3, -1.3, -1.0] * 8)     # coxa, femur, tibia
-start_offset_high = np.array([0.3, -0.7, 0.0] * 8)
+start_offset_low = np.array(
+    [-0.3, -1.3, 0.3] * 4 +
+    [-0.3, 0.7, -0.8] * 4
+)
+
+start_offset_high = np.array(
+    [0.3, -0.7, 0.8] * 4 +
+    [0.3, 1.3, -0.3] * 4
+)
 
 
 def create_gait_chromosome(rng=random):
@@ -41,4 +48,6 @@ def decode_chromosome(chromosome, frames=frames):
 
     joint_phases = np.repeat(leg_phases, 3) + joint_phase_shift   # 8 -> 24 timings
     t = np.arange(frames).reshape(-1, 1) / frames                 
-    return offsets + amplitudes * np.sin(2 * np.pi * t + joint_phases)
+    gait = offsets + amplitudes * np.sin(
+    2 * np.pi * t + joint_phases)
+    return np.clip(gait, lower, upper)

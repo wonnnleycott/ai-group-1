@@ -1,9 +1,9 @@
 Spider GA summary
 =================
-Start score: 2.2161
-Final score: 3.2913
+Start score: -0.0849
+Final score: 2.2009
 Generations run: 10
-Improvement: 1.0752
-Final fitness: 3.2913
+Improvement: 2.2858
+Final fitness: 2.2009
 
 The genetic algorithm successfully improved the spider gait score over the run. The best chromosome was saved to best_chromosome.json and the fitness history was saved to fitness_history.csv.
