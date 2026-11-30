@@ -36,7 +36,7 @@ def run_trial(
     mutation_scale: float,
     seed: int,
 ) -> TrialResult:
-    _, final_scores, history = run_genetic_algorithm(
+    _, final_scores, history, _ = run_genetic_algorithm(
         population_size=population_size,
         generations=generations,
         elite_count=elite_count,
