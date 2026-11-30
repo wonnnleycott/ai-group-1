@@ -30,12 +30,15 @@ ANIMATION_PATH = ROOT / "spider_walk_animation.gif"
 SUMMARY_PATH = ROOT / "ga_summary.txt"
 BEST_GAIT_PATH = ROOT / "best_gait.csv"
 
+
 def build_gait(chromosome: list[float], frames: int = 300) -> np.ndarray:
     return decode_chromosome(chromosome, frames)   # 56 genes -> frames x 24 walk
+
 
 def save_best_gait(chromosome: list[float]) -> None:
     "training data for Part 2"
     np.savetxt(BEST_GAIT_PATH, build_gait(chromosome, frames=300), delimiter=",", fmt="%.6f")
+
 
 def save_best_chromosome(chromosome: list[float]) -> None:
     with BEST_CHROMOSOME_PATH.open("w", encoding="utf-8") as f:
@@ -50,10 +53,11 @@ def save_history(history: list[float]) -> None:
             writer.writerow([i, score])
 
 
-def plot_history(history: list[float]) -> None:
+def plot_history(history: list[float], average_history: list[float]) -> None:
     plt.figure(figsize=(9, 5))
     plt.plot(range(1, len(history) + 1), history, marker="o", linewidth=2, label ="Best Fitness")
-    plt.plot(range(1, len(average_history) + 1), average_history, label="Average Fitness", marker = "s")
+    plt.plot(range(1, len(average_history) + 1), average_history, label=
+             "Average Fitness", marker="s")
     plt.title("GA Fitness Over Generations")
     plt.xlabel("Generation")
     plt.ylabel("Best Fitness")
@@ -84,7 +88,8 @@ def save_summary(summary: str) -> None:
     SUMMARY_PATH.write_text(summary, encoding="utf-8")
 
 
-def animate_best_walk(chromosome: list[float], output_path: Path = ANIMATION_PATH) -> None:
+def animate_best_walk(chromosome: list[float], output_path: Path =
+                      ANIMATION_PATH) -> None:
     gait = build_gait(chromosome, frames=60)
     feet = np.array([get_foot_positions(pose) for pose in gait])
 

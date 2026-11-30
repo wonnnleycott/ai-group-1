@@ -18,6 +18,7 @@ gene_upper = np.concatenate([upper,
 start_offset_low = np.array([-0.3, -1.3, -1.0] * 8)     # coxa, femur, tibia
 start_offset_high = np.array([0.3, -0.7, 0.0] * 8)
 
+
 def create_gait_chromosome(rng=random):
     """One random chromosome (56 genes)."""
     offsets = [rng.uniform(start_offset_low[i], start_offset_high[i]) for i in range(24)]
@@ -25,9 +26,11 @@ def create_gait_chromosome(rng=random):
     leg_phases = [rng.uniform(0.0, 2 * np.pi) for _ in range(8)]
     return [float(g) for g in offsets + amplitudes + leg_phases]
 
+
 def create_gait_population(size, rng=random):
     """A list of `size` random chromosomes."""
     return [create_gait_chromosome(rng) for _ in range(size)]
+
 
 def decode_chromosome(chromosome, frames=frames):
     """Turn a chromosome (genotype) into a walk (phenotype): frames x 24 angles."""
