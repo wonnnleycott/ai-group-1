@@ -1,0 +1,71 @@
+Chromosome Encoding
+
+The genetic algorithm uses a chromosome containing 56 genes to represent the spider's gait.
+These consist of 24 starting joint angles, 24 movement amplitudes and 8 phase offsets, with each leg having three joints. 
+This encoding was chosen to provide control over the position, movement and timing of each leg.
+The chromosome is then decoded into 300 frames of joint movements using sine waves.
+
+This approach is more compact than storing every joint angle for every frame, reducing the number of values the genetic algorithm needs to evolve.
+However, using sine waves limits the complexity of the movements that can be represented.
+
+
+Population Size and Generations
+
+The genetic algorithm uses a population size of 10, meaning 10 possible solutions are tested in each generation.
+It runs for 10 generations, allowing solutions to improve through selection, crossover and mutation.
+
+These values were chosen to keep processing time relatively low. However, a smaller population and fewer generations limi the number of solutions explored.
+Increasing these values could potentially produce better results but would require more processing time.
+
+
+Selection and Elitism
+
+Tournament selection was used with a tournament size of 3.
+This means three chromosomes are randomly selected, and the one with the highest fitness is chosen as a parent.
+This gives better performing solutions a higher chance of being selected while still allowing different solutions to compete.
+
+Elitism was also implemented, carrying the two best chromosomes into the next generation unchanged. 
+This prevents the best solutions from being lost through crossover or mutation.
+However, keeping too many elite chromosomes could reduce genetic diversity.
+
+
+Crossover and Mutation
+
+Single-point crossover was used to combine two parent chromosomes. 
+This allows offspring to inherit characteristics from both parents, potentially creating better solutions.
+
+Mutation was also implemented with a rate of 0.08, meaning each gene has an 8% chance of being changed.
+The mutation scale of 0.25 controls the size of these changes.
+Mutation introduces variation into the population and helps the algorithm explore different solutions. However, too much mutation could disrupt useful characteristics, while too little could limit exploration.
+
+
+Fitness Function
+
+The fitness function evaluates each gait using six factors: ground contact, stability, forward movement, energy usage, smoothness and joint limits.
+Positive scores reward desirable movement, while penalties discourage undesirable behaviour.
+
+Different weights are assigned to each factor to control their importance.
+Joint limits are assigned the highest weight of 10.0 to strongly discourage invalid joint angles.
+However, the gait is clipped to the permitted joint limits before the fitness function evaluates it.
+This means the joint-limit penalty will normally be zero, as invalid angles have already been corrected.
+Therefore, clipping is the main method used to enforce joint limits.
+The fitness function combines these factors into one score, allowing the genetic algorithm to compare and select the best performing gaits.
+
+One limitation is that the fitness function is an approximation and does not fully simulate real-world physics, such as friction and collisions.
+
+
+Joint Limits
+
+Joint limits were implemented to keep the spider's movement within the permitted range of its joints.
+The chromosome is decoded into joint angles, which are clipped to these limits if they exceed the allowed values.
+This helps prevent invalid joint positions and makes the generated movements more suitable for the Webots model. 
+However, clipping values can restrict the range of movements available to the genetic algorithm.
+
+
+Results and Reproducibility
+
+The genetic algorithm improved the fitness score from -0.0849 to 2.2009 over 10 generations, showing that it found a gait with a higher fitness score than the initial population.
+A random seed of 7 was used to help make the results reproducible, allowing the same random sequence to be used when running the algorithm again under the same conditions.
+
+Although the fitness score improved, this does not gurantee the spider will produce realistic walking movements in Webots.
+The results depend on the fitness function and the way the gait is represented.
