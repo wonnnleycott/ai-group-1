@@ -33,8 +33,8 @@ def tournament_selection(
     Parameters
     ----------
     population:
-        Sequence of chromosomes. For this coursework each chromosome should
-        contain 24 joint angles in radians.
+        Sequence of chromosomes. The spider has 24 joint angles, represented in the
+        genetic algorithm using a chromosome of 56 genes.
     fitnesses:
         Fitness value for each chromosome. Higher is better.
     number_to_select:

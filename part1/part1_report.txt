@@ -4,6 +4,7 @@ The genetic algorithm uses a chromosome containing 56 genes to represent the spi
 These consist of 24 starting joint angles, 24 movement amplitudes and 8 phase offsets, with each leg having three joints. 
 This encoding was chosen to provide control over the position, movement and timing of each leg.
 The chromosome is then decoded into 300 frames of joint movements using sine waves.
+Fixed phase differences are also applied between the three joints on each leg to coordinate their movement.
 
 This approach is more compact than storing every joint angle for every frame, reducing the number of values the genetic algorithm needs to evolve.
 However, using sine waves limits the complexity of the movements that can be represented.
@@ -14,7 +15,7 @@ Population Size and Generations
 The genetic algorithm uses a population size of 10, meaning 10 possible solutions are tested in each generation.
 It runs for 10 generations, allowing solutions to improve through selection, crossover and mutation.
 
-These values were chosen to keep processing time relatively low. However, a smaller population and fewer generations limi the number of solutions explored.
+These values were chosen to keep processing time relatively low. However, a smaller population and fewer generations limit the number of solutions explored.
 Increasing these values could potentially produce better results but would require more processing time.
 
 

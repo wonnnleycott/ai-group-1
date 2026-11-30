@@ -40,3 +40,11 @@ for _ in range(2000):
     nn.GD(lr=1.0)
 after = nn.mse(t, nn.FF(x))
 print("Loss before training:", round(before, 4), " after 2000 updates:", round(after, 4))
+
+# ---- Test 4: saved model reload ----
+nn = Full_NN.load("trained_model.npz")
+test_input = np.array([[0.0, 1.0]])
+prediction = nn.FF(test_input)
+
+print("Reloaded model output shape:", prediction.shape)
+print("Model reload successful:", prediction.shape == (1, 24))
